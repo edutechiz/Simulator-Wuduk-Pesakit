@@ -1,0 +1,2462 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="vitals">
+  <title>Simulator Wuduk Pesakit — Pelajaran 17: Menyapu Balutan (Tingkatan 2)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Figtree:wght@300..900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces */
+      --background: #ffffff;
+      --surface-container-low: #f1f7f8;
+      --surface-container: #e3f1f3;
+      --surface-container-high: #d5e9ec;
+
+      /* Text */
+      --on-surface: #1b2b33;
+      --on-surface-variant: #46585f;
+
+      /* Rules */
+      --outline: #7b9198;
+      --outline-variant: #d5e3e5;
+
+      /* Accents */
+      --primary: #0f7c8a;
+      --on-primary: #ffffff;
+      --primary-container: #e3f1f3;
+      --on-primary-container: #0a5560;
+      --secondary: #1d5e3a;
+      --tertiary: #2e7d4f;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #0f7c8a;
+      --data-2: #2e7d4f;
+      --data-3: #b86e00;
+      --data-4: #5c5fb0;
+      --data-context: #b8c7ca;
+
+      /* Fonts */
+      --font-headline: 'Figtree', sans-serif;
+      --font-body: 'Atkinson Hyperlegible', sans-serif;
+      --font-label: 'Figtree', sans-serif;
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 0.875rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --top-bar: 6px solid var(--primary);
+      --status-bar-width: 4px;
+      --card-border: 1px solid var(--outline-variant);
+      --card-lift: 0 1px 2px rgb(27 43 51 / 0.05), 0 6px 16px rgb(27 43 51 / 0.05);
+
+      /* Shared tokens */
+      --positive: #2e7d4f;
+      --warning: #b86e00;
+      --focus: #0f7c8a;
+
+      /* Focused Tool type scale */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page {
+      border-top: var(--top-bar);
+      min-height: 100vh;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1220px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Header */
+    .hero-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--card-border);
+    }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      letter-spacing: -0.015em;
+      line-height: 1.08;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .lede {
+      font-size: var(--subhead-size);
+      line-height: 1.55;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: var(--space-sm) 0 0 0;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--body-size);
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background-color: var(--on-primary-container);
+    }
+
+    .btn-outline {
+      background-color: var(--background);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-outline:hover {
+      background-color: var(--surface-container-low);
+    }
+
+    .btn-ghost {
+      background-color: var(--background);
+      color: var(--on-surface-variant);
+      border-color: var(--outline-variant);
+    }
+    .btn-ghost:hover {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    /* Presets bar */
+    .presets-band {
+      background-color: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--card-lift);
+    }
+
+    .section-label-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+
+    .section-heading {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      letter-spacing: -0.015em;
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .sub-label {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .presets-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+
+    .preset-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-left: var(--status-bar-width) solid var(--outline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .preset-btn:hover {
+      background-color: var(--surface-container);
+      border-color: var(--primary);
+    }
+
+    .preset-btn.is-active {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+      border-left-color: var(--primary);
+      box-shadow: inset 0 0 0 1px var(--primary);
+    }
+
+    .preset-tag {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--on-primary-container);
+    }
+
+    .preset-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--body-size);
+      line-height: 1.25;
+      color: var(--on-surface);
+    }
+
+    .preset-meta {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      line-height: 1.35;
+    }
+
+    /* Main Simulator Split */
+    .simulator-layout {
+      display: grid;
+      grid-template-columns: minmax(320px, 420px) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .panel {
+      background-color: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+    }
+
+    .stack-md {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .stack-lg {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    /* Controls */
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .control-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--body-size);
+      color: var(--on-surface);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+
+    .control-hint {
+      font-weight: 400;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .limb-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .choice-btn {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--background);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--body-size);
+      text-align: left;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+
+    .choice-btn:hover {
+      background-color: var(--surface-container-low);
+      border-color: var(--primary);
+    }
+
+    .choice-btn.is-active {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .choice-btn.is-full {
+      grid-column: 1 / -1;
+    }
+
+    .segmented-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .segmented-row.three-col {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .choice-btn.is-centered {
+      justify-content: center;
+      text-align: center;
+      flex-direction: column;
+      gap: var(--space-xs);
+      padding: var(--space-sm);
+    }
+
+    .choice-sub {
+      font-size: var(--label-size);
+      font-weight: 400;
+      opacity: 0.9;
+      line-height: 1.25;
+    }
+
+    .choice-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      background-color: var(--surface-container-low);
+      border-color: var(--outline-variant);
+      color: var(--on-surface-variant);
+    }
+
+    /* Schematic Diagram */
+    .schematic-box {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .schematic-svg {
+      width: 100%;
+      max-width: 300px;
+      height: auto;
+      display: block;
+    }
+
+    .svg-context {
+      fill: var(--background);
+      stroke: var(--data-context);
+      stroke-width: 1.5;
+    }
+
+    .svg-limb {
+      fill: var(--primary-container);
+      stroke: var(--primary);
+      stroke-width: 2;
+      cursor: pointer;
+      transition: fill var(--dur-short) var(--ease-out), stroke var(--dur-short) var(--ease-out);
+    }
+
+    .svg-limb:hover {
+      fill: var(--surface-container-high);
+    }
+
+    .svg-limb.is-selected {
+      stroke-width: 2.5;
+    }
+
+    .svg-wound {
+      fill: color-mix(in srgb, var(--error) 22%, var(--background));
+      stroke: var(--error);
+      stroke-width: 2;
+      stroke-dasharray: 4 3;
+      pointer-events: none;
+    }
+
+    .svg-bandage {
+      fill: var(--background);
+      stroke: var(--on-surface);
+      stroke-width: 1.75;
+      pointer-events: none;
+    }
+
+    .svg-bandage-stripe {
+      stroke: var(--primary);
+      stroke-width: 1.5;
+      stroke-dasharray: 3 3;
+      pointer-events: none;
+    }
+
+    .svg-label {
+      font-family: var(--font-label);
+      font-size: 10px;
+      font-weight: 700;
+      fill: var(--on-surface-variant);
+      pointer-events: none;
+    }
+
+    .svg-boundary-line {
+      stroke: var(--outline);
+      stroke-width: 1.25;
+      stroke-dasharray: 3 2;
+      pointer-events: none;
+    }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-sm) var(--space-md);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      padding-top: var(--space-xs);
+      border-top: var(--card-border);
+      width: 100%;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .swatch-healthy {
+      background-color: var(--primary-container);
+      border: 1.5px solid var(--primary);
+    }
+    .swatch-wound {
+      background-color: color-mix(in srgb, var(--error) 22%, var(--background));
+      border: 1.5px dashed var(--error);
+    }
+    .swatch-bandage {
+      background-color: var(--background);
+      border: 1.5px solid var(--on-surface);
+    }
+
+    /* Status Cards & Chips */
+    .status-card {
+      background-color: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .status-card[data-status="ok"] { border-left-color: var(--tertiary); }
+    .status-card[data-status="alert"] { border-left-color: var(--error); }
+    .status-card[data-status="watch"] { border-left-color: var(--data-3); }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background-color: color-mix(in srgb, var(--tertiary) 14%, var(--background));
+      color: var(--secondary);
+      line-height: 1.3;
+    }
+    .chip[data-status="info"] {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .chip[data-status="alert"] {
+      background-color: color-mix(in srgb, var(--error) 10%, var(--background));
+      color: var(--error);
+    }
+    .chip[data-status="watch"] {
+      background-color: color-mix(in srgb, var(--data-3) 14%, var(--background));
+      color: var(--on-surface);
+    }
+
+    .verdict-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+
+    .verdict-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      letter-spacing: -0.015em;
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0 0 0;
+    }
+
+    .verdict-rationale {
+      margin: var(--space-sm) 0 0 0;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+    }
+
+    /* 3 Key Figures */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .metric-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .metric-card[data-status="ok"] { border-left-color: var(--tertiary); }
+    .metric-card[data-status="alert"] { border-left-color: var(--error); }
+    .metric-card[data-status="watch"] { border-left-color: var(--data-3); }
+
+    .metric-label {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+
+    .metric-value {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      line-height: 1.2;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .metric-caption {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      line-height: 1.35;
+    }
+
+    /* Callout */
+    .callout {
+      background-color: var(--primary-container);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      color: var(--on-primary-container);
+      display: flex;
+      gap: var(--space-md);
+      align-items: flex-start;
+    }
+
+    .callout[data-status="watch"] {
+      background-color: color-mix(in srgb, var(--data-3) 10%, var(--background));
+      border-left-color: var(--data-3);
+      color: var(--on-surface);
+    }
+
+    .callout-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      margin: 0 0 var(--space-xs) 0;
+      font-size: var(--body-size);
+    }
+
+    .callout p {
+      margin: 0;
+      font-size: var(--body-size);
+    }
+
+    /* Step-by-step Wuduk list */
+    .steps-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--card-border);
+    }
+
+    .progress-text {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .step-item {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: start;
+      padding: var(--space-md);
+      background-color: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      transition: background-color var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out);
+    }
+
+    .step-item[data-kind="normal"] { border-left-color: var(--tertiary); }
+    .step-item[data-kind="adapted"] {
+      border-left-color: var(--primary);
+      background-color: var(--surface-container-low);
+    }
+    .step-item[data-kind="tayamum"] {
+      border-left-color: var(--data-3);
+      background-color: color-mix(in srgb, var(--data-3) 8%, var(--background));
+    }
+    .step-item.is-done {
+      background-color: color-mix(in srgb, var(--tertiary) 8%, var(--background));
+      border-left-color: var(--tertiary);
+    }
+
+    .step-num {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--body-size);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .step-item[data-kind="tayamum"] .step-num {
+      background-color: color-mix(in srgb, var(--data-3) 18%, var(--background));
+      color: var(--on-surface);
+    }
+
+    .step-item.is-done .step-num {
+      background-color: var(--tertiary);
+      color: var(--on-primary);
+    }
+
+    .step-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xs);
+    }
+
+    .step-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .step-desc {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+    }
+
+    .step-check-btn {
+      min-height: 44px;
+      min-width: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+    }
+    .step-check-btn:hover {
+      background-color: var(--surface-container-low);
+      border-color: var(--primary);
+    }
+    .step-check-btn[aria-pressed="true"] {
+      background-color: var(--tertiary);
+      border-color: var(--tertiary);
+      color: var(--on-primary);
+    }
+
+    /* Tayamum Guide Grid */
+    .tayamum-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    .tayamum-step-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .tayamum-step-num {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .tayamum-step-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--body-size);
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .tayamum-step-body {
+      font-size: var(--body-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    /* Reference Table */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: var(--space-md);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: var(--body-size);
+      background-color: var(--background);
+    }
+
+    thead th {
+      background-color: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline);
+    }
+
+    tbody td {
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+      color: var(--on-surface);
+    }
+
+    tbody tr:hover {
+      background-color: var(--surface-container-low);
+    }
+
+    .row-test-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1px solid var(--primary);
+      background-color: var(--background);
+      color: var(--primary);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .row-test-btn:hover {
+      background-color: var(--primary-container);
+    }
+
+    /* Quick Quiz Check */
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+
+    .quiz-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .quiz-card[data-result="correct"] { border-left-color: var(--tertiary); }
+    .quiz-card[data-result="wrong"] { border-left-color: var(--error); }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .quiz-opt-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      text-align: left;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt-btn:hover {
+      border-color: var(--primary);
+      background-color: var(--primary-container);
+    }
+    .quiz-opt-btn.is-correct {
+      background-color: color-mix(in srgb, var(--tertiary) 14%, var(--background));
+      border-color: var(--tertiary);
+      color: var(--secondary);
+      font-weight: 700;
+    }
+    .quiz-opt-btn.is-wrong {
+      background-color: color-mix(in srgb, var(--error) 10%, var(--background));
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    .quiz-feedback {
+      font-size: var(--label-size);
+      line-height: 1.45;
+      color: var(--on-surface-variant);
+      padding-top: var(--space-xs);
+      border-top: var(--card-border);
+    }
+
+    /* Footer */
+    .source-footer {
+      border-top: var(--card-border);
+      padding-top: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .inline-notice {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 600;
+      min-height: 1.2em;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 960px) {
+      .simulator-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .metrics-grid {
+        grid-template-columns: 1fr;
+      }
+      .segmented-row.three-col {
+        grid-template-columns: 1fr;
+      }
+      .step-item {
+        grid-template-columns: auto minmax(0, 1fr);
+      }
+      .step-check-btn {
+        grid-column: 1 / -1;
+        justify-self: start;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <main class="page-grid">
+
+      <header class="hero-header">
+        <div>
+          <p class="kicker">Pendidikan Islam Tingkatan 2 · Pelajaran 17: Rukhsah Anugerah Daripada Allah SWT (Unit 1)</p>
+          <h1 class="title">Simulator Wuduk Pesakit: Menyapu Balutan</h1>
+          <p class="lede">
+            Pilih keadaan anggota wuduk yang terjejas dan tahap kawasan yang tidak boleh terkena air, atau uji terus empat situasi penilaian buku teks untuk melihat langkah berwuduk dan tayamum mengikut tertib.
+          </p>
+        </div>
+        <div class="header-actions">
+          <span id="save-status-msg" class="inline-notice" aria-live="polite"></span>
+          <button type="button" class="btn btn-ghost" id="btn-reset-all" onclick="handleResetAll(this)">
+            <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+            Tetap Semula
+          </button>
+        </div>
+      </header>
+
+      <!-- 4 Situasi Penilaian Buku Teks -->
+      <section class="presets-band" aria-labelledby="presets-heading">
+        <div class="section-label-row">
+          <div>
+            <p class="sub-label">Penilaian Buku Teks</p>
+            <h2 class="section-heading" id="presets-heading">Uji Terus 4 Situasi Buku Teks</h2>
+          </div>
+          <button type="button" class="btn btn-outline" onclick="selectLimb('sihat')">
+            <i data-lucide="check-circle-2" aria-hidden="true"></i>
+            Wuduk Normal (Semua Sihat)
+          </button>
+        </div>
+        <div class="presets-grid" role="group" aria-label="Empat situasi penilaian buku teks">
+          <button type="button" class="preset-btn" id="preset-situasi-1" onclick="applyPreset('situasi-1')">
+            <span class="preset-tag">Situasi 1</span>
+            <span class="preset-title">Dagu melecur</span>
+            <span class="preset-meta">Muka · Tidak berbalut · Sebahagian kecil</span>
+          </button>
+          <button type="button" class="preset-btn" id="preset-situasi-2" onclick="applyPreset('situasi-2')">
+            <span class="preset-tag">Situasi 2</span>
+            <span class="preset-title">Sebahagian besar kepala berbalut</span>
+            <span class="preset-meta">Kepala · Berbalut · Sebahagian besar</span>
+          </button>
+          <button type="button" class="preset-btn" id="preset-situasi-3" onclick="applyPreset('situasi-3')">
+            <span class="preset-tag">Situasi 3</span>
+            <span class="preset-title">Ibu jari tangan kanan tidak boleh terkena air</span>
+            <span class="preset-meta">Tangan kanan · Tidak berbalut · Sebahagian kecil</span>
+          </button>
+          <button type="button" class="preset-btn" id="preset-situasi-4" onclick="applyPreset('situasi-4')">
+            <span class="preset-tag">Situasi 4</span>
+            <span class="preset-title">Kedua-dua belah kaki berbalut</span>
+            <span class="preset-meta">Kedua-dua kaki · Berbalut · Seluruh anggota</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Workspace Simulator Utama -->
+      <section class="simulator-layout" aria-label="Simulator interaktif wuduk pesakit">
+
+        <!-- Kolum Kiri: Rajah Skematik + Kawalan Input -->
+        <aside class="panel stack-lg" aria-labelledby="controls-heading">
+          <div>
+            <p class="sub-label">Kawalan Simulasi</p>
+            <h2 class="section-heading" id="controls-heading">Tetapkan Keadaan Anggota</h2>
+          </div>
+
+          <!-- Skematik SVG Anggota Wuduk -->
+          <div class="schematic-box">
+            <svg class="schematic-svg" viewBox="-14 0 348 410" role="img" aria-label="Rajah skematik anggota wuduk yang menunjukkan muka, kepala, kedua-dua tangan hingga siku, dan kedua-dua kaki hingga buku lali">
+              <!-- Konteks Badan (Bukan Anggota Wuduk) -->
+              <path class="svg-context" d="M126 112 L194 112 L204 196 L116 196 Z" />
+              <!-- Bahu & Lengan Atas (Siku ke Bahu) -->
+              <path class="svg-context" d="M126 112 L86 124 L74 166 L94 172 L106 138 L126 134 Z" />
+              <path class="svg-context" d="M194 112 L234 124 L246 166 L226 172 L214 138 L194 134 Z" />
+              <!-- Kaki Atas (Lutut ke Buku Lali) -->
+              <path class="svg-context" d="M122 196 L154 196 L150 324 L124 324 Z" />
+              <path class="svg-context" d="M166 196 L198 196 L196 324 L170 324 Z" />
+
+              <!-- Garis Sempadan Siku & Buku Lali -->
+              <line class="svg-boundary-line" x1="68" y1="168" x2="98" y2="176" />
+              <line class="svg-boundary-line" x1="252" y1="168" x2="222" y2="176" />
+              <line class="svg-boundary-line" x1="118" y1="324" x2="154" y2="324" />
+              <line class="svg-boundary-line" x1="166" y1="324" x2="202" y2="324" />
+
+              <!-- 1. KEPALA (Bahagian Atas/Rambut) -->
+              <g id="svg-group-kepala" onclick="selectLimb('kepala')" tabindex="0" role="button" aria-label="Pilih anggota kepala">
+                <path id="svg-kepala" class="svg-limb" d="M128 54 C128 24, 192 24, 192 54 C182 48, 138 48, 128 54 Z" />
+              </g>
+
+              <!-- 2. MUKA -->
+              <g id="svg-group-muka" onclick="selectLimb('muka')" tabindex="0" role="button" aria-label="Pilih anggota muka">
+                <path id="svg-muka" class="svg-limb" d="M128 54 C138 48, 182 48, 192 54 L190 88 C186 105, 174 112, 160 112 C146 112, 134 105, 130 88 Z" />
+              </g>
+
+              <!-- 3. TANGAN KANAN (Sebelah Kiri Rajah — Pandangan Hadapan) -->
+              <g id="svg-group-tangan-kanan" onclick="selectLimb('tangan-kanan')" tabindex="0" role="button" aria-label="Pilih anggota tangan kanan">
+                <path id="svg-tangan-kanan" class="svg-limb" d="M74 166 L94 172 L82 222 L88 238 L80 242 L74 228 L66 254 L56 252 L60 222 Z" />
+                <!-- Ibu Jari Tangan Kanan -->
+                <path id="svg-ibu-jari-kanan" class="svg-limb" d="M82 222 L92 234 L85 240 L76 228 Z" />
+              </g>
+
+              <!-- 4. TANGAN KIRI (Sebelah Kanan Rajah — Pandangan Hadapan) -->
+              <g id="svg-group-tangan-kiri" onclick="selectLimb('tangan-kiri')" tabindex="0" role="button" aria-label="Pilih anggota tangan kiri">
+                <path id="svg-tangan-kiri" class="svg-limb" d="M246 166 L226 172 L238 222 L232 238 L240 242 L246 228 L254 254 L264 252 L260 222 Z" />
+              </g>
+
+              <!-- 5. KAKI KANAN (Sebelah Kiri Rajah — Buku Lali ke Jari) -->
+              <g id="svg-group-kaki-kanan" onclick="selectLimb('kaki-kanan')" tabindex="0" role="button" aria-label="Pilih anggota kaki kanan">
+                <path id="svg-kaki-kanan" class="svg-limb" d="M124 324 L150 324 L150 364 C150 374, 136 378, 114 374 C104 372, 102 362, 112 356 L124 348 Z" />
+              </g>
+
+              <!-- 6. KAKI KIRI (Sebelah Kanan Rajah — Buku Lali ke Jari) -->
+              <g id="svg-group-kaki-kiri" onclick="selectLimb('kaki-kiri')" tabindex="0" role="button" aria-label="Pilih anggota kaki kiri">
+                <path id="svg-kaki-kiri" class="svg-limb" d="M170 324 L196 324 L196 348 L208 356 C218 362, 216 372, 206 374 C184 378, 170 374, 170 364 Z" />
+              </g>
+
+              <!-- Lapisan Overlay Dinamik Luka / Balutan -->
+              <g id="svg-overlays"></g>
+
+              <!-- Label Orientasi Rajah -->
+              <text class="svg-label" x="160" y="18" text-anchor="middle">KEPALA</text>
+              <text class="svg-label" x="218" y="84" text-anchor="start">MUKA</text>
+              <text class="svg-label" x="48" y="156" text-anchor="middle">TANGAN KANAN</text>
+              <text class="svg-label" x="48" y="168" text-anchor="middle">(Hingga Siku)</text>
+              <text class="svg-label" x="272" y="156" text-anchor="middle">TANGAN KIRI</text>
+              <text class="svg-label" x="272" y="168" text-anchor="middle">(Hingga Siku)</text>
+              <text class="svg-label" x="116" y="396" text-anchor="middle">KAKI KANAN</text>
+              <text class="svg-label" x="204" y="396" text-anchor="middle">KAKI KIRI</text>
+            </svg>
+
+            <div class="legend-row">
+              <span class="legend-item"><span class="swatch swatch-healthy"></span>Sihat (Basuh / Sapu)</span>
+              <span class="legend-item"><span class="swatch swatch-wound"></span>Luka Tidak Berbalut</span>
+              <span class="legend-item"><span class="swatch swatch-bandage"></span>Kawasan Berbalut</span>
+            </div>
+          </div>
+
+          <!-- Kawalan 1: Anggota Wuduk -->
+          <div class="control-group" role="group" aria-labelledby="lbl-anggota">
+            <div class="control-label" id="lbl-anggota">
+              <span>1. Pilih Anggota Terjejas</span>
+              <span class="control-hint">Klik rajah atau butang</span>
+            </div>
+            <div class="limb-grid">
+              <button type="button" class="choice-btn" data-limb-btn="muka" onclick="selectLimb('muka')">Muka</button>
+              <button type="button" class="choice-btn" data-limb-btn="kepala" onclick="selectLimb('kepala')">Kepala</button>
+              <button type="button" class="choice-btn" data-limb-btn="tangan-kanan" onclick="selectLimb('tangan-kanan')">Tangan Kanan</button>
+              <button type="button" class="choice-btn" data-limb-btn="tangan-kiri" onclick="selectLimb('tangan-kiri')">Tangan Kiri</button>
+              <button type="button" class="choice-btn is-full" data-limb-btn="kedua-tangan" onclick="selectLimb('kedua-tangan')">Kedua-dua Belah Tangan</button>
+              <button type="button" class="choice-btn" data-limb-btn="kaki-kanan" onclick="selectLimb('kaki-kanan')">Kaki Kanan</button>
+              <button type="button" class="choice-btn" data-limb-btn="kaki-kiri" onclick="selectLimb('kaki-kiri')">Kaki Kiri</button>
+              <button type="button" class="choice-btn is-full" data-limb-btn="kedua-kaki" onclick="selectLimb('kedua-kaki')">Kedua-dua Belah Kaki</button>
+            </div>
+          </div>
+
+          <!-- Kawalan 2: Keadaan Anggota -->
+          <div class="control-group" role="group" aria-labelledby="lbl-keadaan">
+            <div class="control-label" id="lbl-keadaan">
+              <span>2. Keadaan Anggota</span>
+              <span class="control-hint">Balutan atau terdedah</span>
+            </div>
+            <div class="segmented-row">
+              <button type="button" class="choice-btn is-centered" id="btn-state-tidak-berbalut" onclick="selectBandageState('tidak-berbalut')">
+                <span>Tidak Berbalut</span>
+                <span class="choice-sub">Luka / melecur terdedah</span>
+              </button>
+              <button type="button" class="choice-btn is-centered" id="btn-state-berbalut" onclick="selectBandageState('berbalut')">
+                <span>Berbalut</span>
+                <span class="choice-sub">Kain balutan / plaster / simen</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Kawalan 3: Tahap Kawasan Tidak Boleh Terkena Air -->
+          <div class="control-group" role="group" aria-labelledby="lbl-tahap">
+            <div class="control-label" id="lbl-tahap">
+              <span>3. Tahap Kawasan Tidak Boleh Terkena Air</span>
+              <span class="control-hint">Keluasan terjejas</span>
+            </div>
+            <div class="segmented-row three-col">
+              <button type="button" class="choice-btn is-centered" id="btn-sev-sebahagian-kecil" onclick="selectSeverity('sebahagian-kecil')">
+                <span>Sebahagian Kecil</span>
+                <span class="choice-sub">Banyak kawasan sihat</span>
+              </button>
+              <button type="button" class="choice-btn is-centered" id="btn-sev-sebahagian-besar" onclick="selectSeverity('sebahagian-besar')">
+                <span>Sebahagian Besar</span>
+                <span class="choice-sub">Sedikit kawasan sihat</span>
+              </button>
+              <button type="button" class="choice-btn is-centered" id="btn-sev-seluruh" onclick="selectSeverity('seluruh')">
+                <span>Seluruh Anggota</span>
+                <span class="choice-sub">Tiada kawasan sihat</span>
+              </button>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Kolum Kanan: Keputusan Hukum + Langkah Wuduk & Tayamum -->
+        <div class="stack-lg">
+
+          <!-- Kad Keputusan Hukum -->
+          <section class="status-card" id="verdict-card" data-status="info" aria-live="polite">
+            <div class="verdict-header">
+              <div>
+                <p class="sub-label" id="verdict-context-label">Keputusan Hukum Wuduk Pesakit</p>
+                <h2 class="verdict-title" id="verdict-title">Memuatkan panduan…</h2>
+              </div>
+              <span class="chip" id="verdict-tayamum-chip" data-status="info">Status Tayamum</span>
+            </div>
+            <p class="verdict-rationale" id="verdict-rationale"></p>
+
+            <div class="metrics-grid" style="margin-top: var(--space-md);">
+              <div class="metric-card" id="metric-sihat" data-status="ok">
+                <span class="metric-label">Bahagian Sihat</span>
+                <span class="metric-value" id="metric-sihat-val">—</span>
+                <span class="metric-caption" id="metric-sihat-cap">—</span>
+              </div>
+              <div class="metric-card" id="metric-terjejas" data-status="info">
+                <span class="metric-label">Bahagian Terjejas</span>
+                <span class="metric-value" id="metric-terjejas-val">—</span>
+                <span class="metric-caption" id="metric-terjejas-cap">—</span>
+              </div>
+              <div class="metric-card" id="metric-tayamum" data-status="watch">
+                <span class="metric-label">Keperluan Tayamum</span>
+                <span class="metric-value" id="metric-tayamum-val">—</span>
+                <span class="metric-caption" id="metric-tayamum-cap">—</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Nota Peringatan Khas (Muncul bila relevan) -->
+          <div class="callout" id="special-callout" data-status="info" hidden>
+            <i data-lucide="info" aria-hidden="true"></i>
+            <div>
+              <h3 class="callout-title" id="special-callout-title">Nota Penting Buku Teks</h3>
+              <p id="special-callout-body"></p>
+            </div>
+          </div>
+
+          <!-- Panduan Langkah Berwuduk Mengikut Tertib -->
+          <section class="panel" aria-labelledby="steps-heading">
+            <div class="steps-header">
+              <div>
+                <p class="sub-label">Susunan Rukun &amp; Tertib</p>
+                <h2 class="section-heading" id="steps-heading">Panduan Langkah Berwuduk</h2>
+              </div>
+              <span class="progress-text" id="steps-progress">0 / 0 langkah disemak</span>
+            </div>
+            <ol class="steps-list" id="wuduk-steps-list" style="margin-top: var(--space-md);"></ol>
+          </section>
+
+          <!-- Panduan Langkah Tayamum yang Tepat -->
+          <section class="panel" id="tayamum-panel" aria-labelledby="tayamum-heading">
+            <div class="section-label-row">
+              <div>
+                <p class="sub-label">Panduan Gantian Air</p>
+                <h2 class="section-heading" id="tayamum-heading">Langkah Bertayamum Mengikut Buku Teks</h2>
+              </div>
+              <span class="chip" id="tayamum-panel-chip" data-status="watch">Wajib bagi situasi ini</span>
+            </div>
+            <p class="verdict-rationale" id="tayamum-panel-intro"></p>
+            <div class="tayamum-grid" id="tayamum-steps-grid"></div>
+          </section>
+
+        </div>
+      </section>
+
+      <!-- Jadual Ringkasan Rujukan Buku Teks -->
+      <section class="panel" aria-labelledby="matrix-heading">
+        <div class="section-label-row">
+          <div>
+            <p class="sub-label">Ringkasan Konsep Unit 1</p>
+            <h2 class="section-heading" id="matrix-heading">Jadual Perbandingan Kaedah Wuduk Pesakit</h2>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Keadaan Anggota</th>
+                <th>Tahap Kawasan Sakit</th>
+                <th>Tindakan Bahagian Sihat</th>
+                <th>Tindakan Bahagian Sakit / Balutan</th>
+                <th>Hukum Tayamum</th>
+                <th>Uji dalam Simulator</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Tidak Berbalut</strong> (Muka, Tangan, Kaki)</td>
+                <td>Sebahagian kecil / besar</td>
+                <td>Basuh dengan air seperti biasa</td>
+                <td>Jangan basuh dan jangan sapu air</td>
+                <td><span class="chip" data-status="alert">Wajib Tayamum</span></td>
+                <td><button type="button" class="row-test-btn" onclick="applyPreset('situasi-1')">Contoh: Dagu melecur</button></td>
+              </tr>
+              <tr>
+                <td><strong>Tidak Berbalut</strong> (Muka, Tangan, Kaki)</td>
+                <td>Seluruh anggota</td>
+                <td>Tiada bahagian sihat</td>
+                <td>Jangan basuh dan jangan sapu air</td>
+                <td><span class="chip" data-status="alert">Wajib Tayamum</span></td>
+                <td><button type="button" class="row-test-btn" onclick="testCustom('kaki-kanan','tidak-berbalut','seluruh')">Cuba: Kaki kanan</button></td>
+              </tr>
+              <tr>
+                <td><strong>Berbalut</strong> (Muka, Tangan, Kaki)</td>
+                <td>Sebahagian kecil / besar</td>
+                <td>Basuh dengan air seperti biasa</td>
+                <td>Sapu air di atas pembalut</td>
+                <td><span class="chip" data-status="alert">Wajib Tayamum</span></td>
+                <td><button type="button" class="row-test-btn" onclick="testCustom('tangan-kiri','berbalut','sebahagian-kecil')">Cuba: Tangan kiri</button></td>
+              </tr>
+              <tr>
+                <td><strong>Berbalut</strong> (Muka, Tangan, Kaki)</td>
+                <td>Seluruh anggota</td>
+                <td>Tiada bahagian sihat</td>
+                <td>Sapu air di atas seluruh pembalut</td>
+                <td><span class="chip" data-status="alert">Wajib Tayamum</span></td>
+                <td><button type="button" class="row-test-btn" onclick="applyPreset('situasi-4')">Contoh: 2 belah kaki</button></td>
+              </tr>
+              <tr>
+                <td><strong>Kepala Sahaja</strong> (Berbalut / Tidak)</td>
+                <td>Sebahagian kecil / besar (masih ada bahagian sihat)</td>
+                <td>Sapu air pada bahagian kepala yang sihat</td>
+                <td>Jika berbalut, sapu juga air di atas balutan</td>
+                <td><span class="chip">Tidak Perlu Tayamum</span></td>
+                <td><button type="button" class="row-test-btn" onclick="applyPreset('situasi-2')">Contoh: Kepala berbalut</button></td>
+              </tr>
+              <tr>
+                <td><strong>Kepala Sahaja</strong> (Berbalut / Tidak)</td>
+                <td>Seluruh kepala (tiada bahagian sihat)</td>
+                <td>Tiada bahagian sihat</td>
+                <td>Sapu air atas balutan (jika berbalut)</td>
+                <td><span class="chip" data-status="alert">Wajib Tayamum</span></td>
+                <td><button type="button" class="row-test-btn" onclick="testCustom('kepala','berbalut','seluruh')">Cuba: Seluruh kepala</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Semak Kendiri 4 Situasi Penilaian -->
+      <section class="panel" aria-labelledby="quiz-heading">
+        <div class="section-label-row">
+          <div>
+            <p class="sub-label">Aktiviti Pengukuhan</p>
+            <h2 class="section-heading" id="quiz-heading">Semak Kefahaman: 4 Situasi Penilaian Buku Teks</h2>
+          </div>
+          <span class="progress-text" id="quiz-score-label">Skor: 0 / 4</span>
+        </div>
+        <div class="quiz-grid" id="quiz-container"></div>
+      </section>
+
+      <footer class="source-footer">
+        <span>Rujukan Kurikulum: Buku Teks Pendidikan Islam Tingkatan 2 KSSM, Pelajaran 17 — Rukhsah Anugerah Daripada Allah SWT (Unit 1: Menyapu Balutan).</span>
+        <span>Nota Fiqh: Mengikut panduan Mazhab Syafi'i (satu tayamum hanya sah untuk satu solat fardu dan perlu menjaga tertib wuduk).</span>
+      </footer>
+
+    </main>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const LIMB_META = {
+      'sihat': {
+        label: `Semua Anggota Sihat`,
+        group: `normal`,
+        orderIndex: 0
+      },
+      'muka': {
+        label: `Muka`,
+        group: `muka`,
+        orderIndex: 1
+      },
+      'tangan-kanan': {
+        label: `Tangan Kanan`,
+        group: `tangan`,
+        orderIndex: 2
+      },
+      'tangan-kiri': {
+        label: `Tangan Kiri`,
+        group: `tangan`,
+        orderIndex: 2
+      },
+      'kedua-tangan': {
+        label: `Kedua-dua Belah Tangan`,
+        group: `tangan`,
+        orderIndex: 2
+      },
+      'kepala': {
+        label: `Kepala`,
+        group: `kepala`,
+        orderIndex: 3
+      },
+      'kaki-kanan': {
+        label: `Kaki Kanan`,
+        group: `kaki`,
+        orderIndex: 4
+      },
+      'kaki-kiri': {
+        label: `Kaki Kiri`,
+        group: `kaki`,
+        orderIndex: 4
+      },
+      'kedua-kaki': {
+        label: `Kedua-dua Belah Kaki`,
+        group: `kaki`,
+        orderIndex: 4
+      }
+    };
+
+    const PRESETS = {
+      'situasi-1': {
+        id: `situasi-1`,
+        title: `Situasi 1: Dagu melecur`,
+        limb: `muka`,
+        bandageState: `tidak-berbalut`,
+        severity: `sebahagian-kecil`,
+        subFocus: `dagu`,
+        subLabel: `Kawasan khusus: Dagu melecur (tidak berbalut)`
+      },
+      'situasi-2': {
+        id: `situasi-2`,
+        title: `Situasi 2: Sebahagian besar kepala berbalut`,
+        limb: `kepala`,
+        bandageState: `berbalut`,
+        severity: `sebahagian-besar`,
+        subFocus: `kepala`,
+        subLabel: `Sebahagian besar kepala berbalut (masih ada bahagian kecil kepala yang sihat)`
+      },
+      'situasi-3': {
+        id: `situasi-3`,
+        title: `Situasi 3: Ibu jari tangan kanan tidak boleh terkena air`,
+        limb: `tangan-kanan`,
+        bandageState: `tidak-berbalut`,
+        severity: `sebahagian-kecil`,
+        subFocus: `ibu-jari-kanan`,
+        subLabel: `Kawasan khusus: Ibu jari tangan kanan (tidak berbalut)`
+      },
+      'situasi-4': {
+        id: `situasi-4`,
+        title: `Situasi 4: Kedua-dua belah kaki berbalut`,
+        limb: `kedua-kaki`,
+        bandageState: `berbalut`,
+        severity: `seluruh`,
+        subFocus: `kedua-kaki`,
+        subLabel: `Kedua-dua belah kaki berbalut keseluruhannya`
+      }
+    };
+
+    const QUIZ_QUESTIONS = [
+      {
+        id: `q1`,
+        prompt: `1. Dagu Ahmad melecur dan tidak berbalut sehingga tidak boleh terkena air. Apakah tindakan yang tepat ketika berwuduk?`,
+        options: [
+          `Basuh seluruh muka seperti biasa dengan cepat supaya tidak sakit.`,
+          `Basuh bahagian muka yang sihat (elakkan dagu), kemudian bertayamum sebagai ganti bahagian dagu sebelum membasuh tangan.`,
+          `Terus bertayamum sahaja tanpa membasuh anggota wuduk yang lain.`
+        ],
+        correct: 1,
+        explanation: `Muka wajib dibasuh keseluruhannya. Kerana dagu melecur dan tidak berbalut, basuh bahagian muka yang sihat sahaja dan wajib bertayamum sebagai ganti bahagian dagu mengikut tertib.`
+      },
+      {
+        id: `q2`,
+        prompt: `2. Sebahagian besar kepala Fatimah berbalut, namun masih terdapat sedikit bahagian rambut yang sihat. Adakah dia perlu bertayamum?`,
+        options: [
+          `Tidak perlu bertayamum; cukup menyapu air pada bahagian kepala yang sihat dan menyapu air di atas balutan.`,
+          `Wajib bertayamum selepas menyapu kepala kerana balutan melebihi separuh kepala.`,
+          `Tidak perlu menyapu kepala langsung dan terus membasuh kaki.`
+        ],
+        correct: 0,
+        explanation: `Rukun wuduk bagi kepala hanyalah menyapu sebahagian kepala. Apabila sebahagian kecil kepala yang sihat masih ada dan disapu air (berserta sapuan atas balutan), rukun kepala telah sempurna dan tidak perlu bertayamum.`
+      },
+      {
+        id: `q3`,
+        prompt: `3. Ibu jari tangan kanan Aiman luka terdedah (tidak berbalut) dan dilarang doktor terkena air. Bagaimanakah cara menyempurnakan giliran tangan?`,
+        options: [
+          `Sapu air di atas ibu jari yang luka dan tidak perlu bertayamum.`,
+          `Basuh tangan kiri sahaja dan tinggalkan tangan kanan keseluruhannya.`,
+          `Basuh bahagian tangan kanan yang sihat hingga siku (elakkan ibu jari) dan tangan kiri, kemudian bertayamum sebagai ganti ibu jari.`
+        ],
+        correct: 2,
+        explanation: `Tangan hingga ke siku wajib dibasuh keseluruhannya. Oleh sebab luka tidak berbalut, bahagian yang sihat dibasuh manakala ibu jari tidak disentuh air, dan wajib bertayamum sebagai ganti.`
+      },
+      {
+        id: `q4`,
+        prompt: `4. Kedua-dua belah kaki Nabil berbalut keseluruhannya hingga ke buku lali akibat kemalangan. Apakah kaedah yang betul pada giliran kaki?`,
+        options: [
+          `Sapu air di atas balutan kedua-dua belah kaki sahaja tanpa bertayamum.`,
+          `Sapu air di atas balutan kedua-dua belah kaki dan wajib bertayamum sebagai ganti kaki yang berbalut.`,
+          `Basuh bahagian betis sahaja tanpa menyapu balutan.`
+        ],
+        correct: 1,
+        explanation: `Kerana kedua-dua belah kaki berbalut keseluruhannya (tiada bahagian sihat untuk dibasuh), wajib menyapu air di atas balutan kaki dan wajib bertayamum sebagai ganti anggota kaki.`
+      }
+    ];
+
+    let appState = {
+      limb: `muka`,
+      bandageState: `tidak-berbalut`,
+      severity: `sebahagian-kecil`,
+      activePreset: `situasi-1`,
+      subFocus: `dagu`,
+      checkedSteps: {},
+      quizAnswers: {}
+    };
+
+    function computeDecision(state) {
+      const { limb, bandageState, severity, activePreset, subFocus } = state;
+      const meta = LIMB_META[limb] || LIMB_META['muka'];
+
+      if (limb === `sihat`) {
+        return {
+          title: `Wuduk Sempurna Seperti Biasa (Tiada Tayamum)`,
+          status: `ok`,
+          tayamumRequired: false,
+          tayamumStatusLabel: `Tidak Perlu Tayamum`,
+          tayamumChipStatus: `ok`,
+          sihatVal: `Basuh & Sapu Penuh`,
+          sihatCap: `Semua rukun wuduk disempurnakan dengan air`,
+          terjejasVal: `Tiada Kecederaan`,
+          terjejasCap: `Semua anggota boleh terkena air`,
+          tayamumVal: `Tidak Perlu`,
+          tayamumCap: `Gantian tayamum hanya untuk anggota uzur`,
+          rationale: `Apabila semua anggota wuduk berada dalam keadaan sihat dan boleh terkena air, wuduk hendaklah disempurnakan dengan air mengikut rukun dan tertib seperti biasa.`,
+          callout: null,
+          steps: buildWudukSteps(state, false)
+        };
+      }
+
+      const isHead = limb === `kepala`;
+      const isBandaged = bandageState === `berbalut`;
+      const isWhole = severity === `seluruh`;
+      const tayamumRequired = isHead ? isWhole : true;
+
+      let affectedPhrase = meta.label;
+      if (activePreset === `situasi-1` || subFocus === `dagu`) {
+        affectedPhrase = `Dagu (bahagian muka)`;
+      } else if (activePreset === `situasi-3` || subFocus === `ibu-jari-kanan`) {
+        affectedPhrase = `Ibu jari tangan kanan`;
+      }
+
+      let title = ``;
+      let rationale = ``;
+      let sihatVal = ``;
+      let sihatCap = ``;
+      let terjejasVal = ``;
+      let terjejasCap = ``;
+      let callout = null;
+
+      if (isHead) {
+        if (!isWhole) {
+          if (isBandaged) {
+            title = `Sapu Kepala Sihat & Sapu Atas Balutan (Tidak Perlu Tayamum)`;
+            sihatVal = `Sapu dengan Air`;
+            sihatCap = `Sapu bahagian rambut/kepala yang tidak berbalut`;
+            terjejasVal = `Sapu Atas Balutan`;
+            terjejasCap = `Lakukan sapuan air di atas balutan kepala`;
+            rationale = `Rukun wuduk bagi kepala hanyalah menyapu sebahagian kepala. Oleh sebab masih ada bahagian kepala yang sihat untuk disapu air (berserta sapuan di atas balutan), rukun kepala telah sempurna dan tidak wajib bertayamum.`;
+            callout = {
+              status: `info`,
+              title: `Mengapa Situasi Kepala Berbeza daripada Muka, Tangan & Kaki?`,
+              body: `Muka, tangan, dan kaki wajib dibasuh keseluruhannya, maka bahagian yang tidak boleh terkena air wajib diganti dengan tayamum. Sebaliknya, rukun kepala hanyalah menyapu sebahagian kepala sahaja — selagi ada bahagian kepala yang sihat dapat disapu, tidak perlu bertayamum.`
+            };
+          } else {
+            title = `Sapu Bahagian Kepala yang Sihat Sahaja (Tidak Perlu Tayamum)`;
+            sihatVal = `Sapu dengan Air`;
+            sihatCap = `Sapu bahagian kepala yang sihat sahaja`;
+            terjejasVal = `Elakkan Air`;
+            terjejasCap = `Jangan sapu atau basuh kawasan luka`;
+            rationale = `Oleh sebab rukun wuduk pada kepala memadai dengan menyapu sebahagian kepala, menyapu air pada bahagian kepala yang masih sihat sudah menyempurnakan rukun tersebut tanpa perlu bertayamum.`;
+          }
+        } else {
+          if (isBandaged) {
+            title = `Sapu Atas Seluruh Balutan Kepala + Wajib Bertayamum`;
+            sihatVal = `Tiada Bahagian Sihat`;
+            sihatCap = `Seluruh kepala ditutupi balutan`;
+            terjejasVal = `Sapu Atas Balutan`;
+            terjejasCap = `Sapu air di atas seluruh pembalut kepala`;
+            rationale = `Apabila seluruh kepala berbalut dan tiada langsung bahagian kepala yang sihat untuk disapu air, wajib menyapu air di atas balutan kepala dan wajib bertayamum sebagai ganti rukun kepala.`;
+          } else {
+            title = `Elakkan Air pada Kepala + Wajib Bertayamum`;
+            sihatVal = `Tiada Bahagian Sihat`;
+            sihatCap = `Seluruh kepala tidak boleh terkena air`;
+            terjejasVal = `Jangan Sapu Air`;
+            terjejasCap = `Tiada balutan untuk disapu`;
+            rationale = `Apabila seluruh kepala luka tanpa balutan dan tidak boleh terkena air langsung, tinggalkan sapuan air di kepala dan wajib bertayamum pada giliran menyapu kepala.`;
+          }
+        }
+      } else {
+        if (!isWhole) {
+          if (isBandaged) {
+            title = `Basuh Bahagian Sihat + Sapu Atas Balutan + Wajib Bertayamum`;
+            sihatVal = `Basuh dengan Air`;
+            sihatCap = `Basuh kawasan ${meta.label.toLowerCase()} yang tidak berbalut`;
+            terjejasVal = `Sapu Atas Balutan`;
+            terjejasCap = `Lalukan tangan basah di atas pembalut`;
+            rationale = `Bagi ${affectedPhrase} yang berbalut sebahagian, basuh bahagian yang sihat seperti biasa, sapu air di atas pembalut, dan wajib bertayamum sebagai ganti bahagian bawah balutan yang tidak terkena air.`;
+          } else {
+            title = `Basuh Bahagian Sihat + Elakkan Luka + Wajib Bertayamum`;
+            sihatVal = `Basuh dengan Air`;
+            sihatCap = `Basuh kawasan ${meta.label.toLowerCase()} yang sihat sahaja`;
+            terjejasVal = `Elakkan Air`;
+            terjejasCap = `Jangan basuh atau sapu kawasan luka (${affectedPhrase.toLowerCase()})`;
+            rationale = `Oleh sebab ${affectedPhrase.toLowerCase()} tidak berbalut dan tidak boleh terkena air, basuh bahagian anggota yang sihat dengan berhati-hati, jangan kenakan air pada luka, dan wajib bertayamum sebagai gantinya mengikut tertib.`;
+          }
+        } else {
+          if (isBandaged) {
+            title = `Sapu Atas Seluruh Balutan + Wajib Bertayamum`;
+            sihatVal = `Tiada Bahagian Sihat`;
+            sihatCap = `Seluruh ${meta.label.toLowerCase()} dilitupi balutan`;
+            terjejasVal = `Sapu Atas Balutan`;
+            terjejasCap = `Sapu air di atas keseluruhan pembalut`;
+            rationale = `Kerana seluruh ${meta.label.toLowerCase()} berbalut dan tidak dapat dibasuh dengan air, wajib menyapu air di atas pembalut dan wajib bertayamum sebagai ganti anggota tersebut.`;
+          } else {
+            title = `Elakkan Air Sepenuhnya + Wajib Bertayamum`;
+            sihatVal = `Tiada Bahagian Sihat`;
+            sihatCap = `Seluruh ${meta.label.toLowerCase()} tidak boleh terkena air`;
+            terjejasVal = `Jangan Basuh / Sapu`;
+            terjejasCap = `Lindungi anggota daripada terkena air`;
+            rationale = `Apabila keseluruhan ${meta.label.toLowerCase()} tidak berbalut dan tidak boleh terkena air, anggota ini tidak boleh dibasuh atau disapu air, dan wajib bertayamum sebagai ganti.`;
+          }
+        }
+
+        if (isWhole && !isBandaged && (limb === `muka` || limb === `kedua-tangan`)) {
+          callout = {
+            status: `watch`,
+            title: `Peringatan Khas Anggota Tayamum (${meta.label})`,
+            body: `Anggota tayamum ialah muka dan kedua-dua belah tangan hingga siku. Sekiranya luka pada seluruh ${meta.label.toLowerCase()} terlalu parah sehingga debu tanah tayamum juga memudaratkan apabila disapu lembut, pesakit hendaklah menunaikan solat menghormati waktu dan mengqadanya apabila sembuh.`
+          };
+        } else if (limb === `muka` || limb === `tangan-kanan` || limb === `tangan-kiri` || limb === `kedua-tangan`) {
+          callout = {
+            status: `info`,
+            title: `Panduan Semasa Bertayamum pada ${meta.label}`,
+            body: isBandaged
+              ? `Ketika giliran bertayamum, sapu debu tanah yang suci pada bahagian ${meta.label.toLowerCase()} yang sihat serta sapu lembut di atas pembalutnya.`
+              : `Ketika giliran bertayamum, sapu debu tanah pada bahagian ${meta.label.toLowerCase()} yang sihat dan elakkan bahagian luka (${affectedPhrase.toLowerCase()}) sekiranya sapuan debu boleh memudaratkan.`
+          };
+        }
+      }
+
+      return {
+        title,
+        status: tayamumRequired ? `alert` : `ok`,
+        tayamumRequired,
+        tayamumStatusLabel: tayamumRequired ? `Wajib Bertayamum` : `Tidak Perlu Tayamum`,
+        tayamumChipStatus: tayamumRequired ? `alert` : `ok`,
+        sihatVal,
+        sihatCap,
+        terjejasVal,
+        terjejasCap,
+        tayamumVal: tayamumRequired ? `Wajib (1x Ganti)` : `Tidak Perlu`,
+        tayamumCap: tayamumRequired ? `Dilakukan pada giliran anggota terjejas` : `Rukun telah sempurna dengan air`,
+        rationale,
+        callout,
+        steps: buildWudukSteps(state, tayamumRequired)
+      };
+    }
+
+    function buildWudukSteps(state, tayamumRequired) {
+      const { limb, bandageState, severity, activePreset, subFocus } = state;
+      const isBandaged = bandageState === `berbalut`;
+      const isWhole = severity === `seluruh`;
+      const steps = [];
+
+      // Langkah 1: Niat + Muka
+      if (limb === `muka`) {
+        const woundLabel = (activePreset === `situasi-1` || subFocus === `dagu`) ? `dagu yang melecur` : `kawasan muka yang sakit`;
+        if (!isWhole) {
+          steps.push({
+            id: `step-muka`,
+            kind: `adapted`,
+            tag: `Anggota Terjejas`,
+            title: isBandaged ? `Niat & Basuh Muka Sihat + Sapu Balutan Muka` : `Niat & Basuh Bahagian Muka yang Sihat`,
+            desc: isBandaged
+              ? `Berniat wuduk ketika membasuh bahagian muka yang sihat (dahi, pipi, dagu yang tidak berbalut), kemudian sapu air di atas pembalut muka.`
+              : `Berniat wuduk ketika membasuh bahagian muka yang sihat dengan berhati-hati. Elakkan air daripada terkena ${woundLabel}.`
+          });
+        } else {
+          steps.push({
+            id: `step-muka`,
+            kind: `adapted`,
+            tag: `Anggota Terjejas`,
+            title: isBandaged ? `Niat & Sapu Air di Atas Seluruh Balutan Muka` : `Niat Wuduk (Muka Tidak Dibasuh)`,
+            desc: isBandaged
+              ? `Berniat wuduk ketika menyapu air di atas keseluruhan balutan muka kerana tiada bahagian muka yang sihat boleh dibasuh.`
+              : `Berniat wuduk dan elakkan seluruh muka daripada terkena air.`
+          });
+        }
+        if (tayamumRequired) {
+          steps.push({
+            id: `step-tayamum-muka`,
+            kind: `tayamum`,
+            tag: `Tayamum Pengganti`,
+            title: `Bertayamum Menggantikan Bahagian Muka`,
+            desc: `Sapu debu tanah yang suci ke muka (elakkan luka terdedah / sapu atas balutan) dan ke kedua-dua belah tangan hingga ke siku sebelum beralih membasuh tangan.`
+          });
+        }
+      } else {
+        steps.push({
+          id: `step-muka`,
+          kind: `normal`,
+          tag: `Rukun Biasa`,
+          title: `Niat & Membasuh Seluruh Muka`,
+          desc: `Berniat: "Sahaja aku berwuduk kerana Allah Taala" sambil membasuh seluruh muka dari tempat tumbuh rambut hingga ke dagu dan antara dua telinga.`
+        });
+      }
+
+      // Langkah 2: Kedua-dua Belah Tangan hingga ke Siku
+      if (limb === `tangan-kanan` || limb === `tangan-kiri` || limb === `kedua-tangan`) {
+        const sideText = limb === `tangan-kanan`
+          ? `tangan kanan`
+          : (limb === `tangan-kiri` ? `tangan kiri` : `kedua-dua belah tangan`);
+        const otherHandText = limb === `tangan-kanan`
+          ? `Manakala tangan kiri dibasuh sepenuhnya hingga ke siku seperti biasa.`
+          : (limb === `tangan-kiri` ? `Manakala tangan kanan dibasuh sepenuhnya hingga ke siku seperti biasa.` : ``);
+        const specificFinger = (activePreset === `situasi-3` || subFocus === `ibu-jari-kanan`)
+          ? `ibu jari tangan kanan yang tidak boleh terkena air`
+          : `kawasan ${sideText} yang luka`;
+
+        if (!isWhole) {
+          steps.push({
+            id: `step-tangan`,
+            kind: `adapted`,
+            tag: `Anggota Terjejas`,
+            title: isBandaged ? `Basuh Bahagian Tangan Sihat & Sapu Atas Balutan` : `Basuh Bahagian Tangan yang Sihat Sahaja`,
+            desc: isBandaged
+              ? `Basuh bahagian ${sideText} yang sihat hingga ke siku dan sapu air di atas pembalutnya. ${otherHandText}`.trim()
+              : `Basuh bahagian ${sideText} yang sihat hingga ke siku dan elakkan air daripada terkena ${specificFinger}. ${otherHandText}`.trim()
+          });
+        } else {
+          steps.push({
+            id: `step-tangan`,
+            kind: `adapted`,
+            tag: `Anggota Terjejas`,
+            title: isBandaged ? `Sapu Air di Atas Seluruh Balutan Tangan` : `Elakkan Air pada ${sideText}`,
+            desc: isBandaged
+              ? `Sapu air di atas seluruh pembalut ${sideText} hingga ke siku. ${otherHandText}`.trim()
+              : `Jangan basuh atau sapu air pada ${sideText}. ${otherHandText}`.trim()
+          });
+        }
+
+        if (tayamumRequired) {
+          steps.push({
+            id: `step-tayamum-tangan`,
+            kind: `tayamum`,
+            tag: `Tayamum Pengganti`,
+            title: `Bertayamum Menggantikan Bahagian ${sideText.charAt(0).toUpperCase() + sideText.slice(1)}`,
+            desc: `Sapu debu tanah yang suci ke muka dan kedua-dua belah tangan hingga ke siku (${isBandaged ? `sapu lembut di atas balutan` : `elakkan kawasan luka jika memudaratkan`}) mengikut tertib sebelum menyapu kepala.`
+          });
+        }
+      } else {
+        steps.push({
+          id: `step-tangan`,
+          kind: `normal`,
+          tag: `Rukun Biasa`,
+          title: `Membasuh Kedua-dua Belah Tangan Hingga ke Siku`,
+          desc: `Basuh tangan kanan diikuti tangan kiri secara menyeluruh dari hujung jari hingga melepasi siku.`
+        });
+      }
+
+      // Langkah 3: Kepala
+      if (limb === `kepala`) {
+        if (!isWhole) {
+          steps.push({
+            id: `step-kepala`,
+            kind: `adapted`,
+            tag: `Anggota Terjejas`,
+            title: isBandaged ? `Sapu Kepala yang Sihat & Sapu Atas Balutan` : `Sapu Air pada Bahagian Kepala yang Sihat`,
+            desc: isBandaged
+              ? `Sapu air pada bahagian kepala/rambut yang masih sihat (tidak berbalut), dan sapu juga air di atas balutan kepala. Tidak perlu bertayamum kerana sebahagian kepala yang sihat telah disapu.`
+              : `Sapu air pada bahagian kepala yang sihat sahaja dan elakkan kawasan yang luka. Tidak perlu bertayamum kerana rukun menyapu sebahagian kepala telah dipenuhi.`
+          });
+        } else {
+          steps.push({
+            id: `step-kepala`,
+            kind: `adapted`,
+            tag: `Anggota Terjejas`,
+            title: isBandaged ? `Sapu Air di Atas Seluruh Balutan Kepala` : `Kepala Tidak Disapu Air`,
+            desc: isBandaged
+              ? `Sapu air di atas seluruh balutan kepala kerana tiada bahagian sihat yang terdedah.`
+              : `Elakkan kepala daripada terkena air kerana seluruhnya tidak boleh terkena air.`
+          });
+          if (tayamumRequired) {
+            steps.push({
+              id: `step-tayamum-kepala`,
+              kind: `tayamum`,
+              tag: `Tayamum Pengganti`,
+              title: `Bertayamum Menggantikan Rukun Kepala`,
+              desc: `Sapu debu tanah yang suci ke muka dan kedua-dua belah tangan hingga ke siku sebelum beralih membasuh kaki.`
+            });
+          }
+        }
+      } else {
+        steps.push({
+          id: `step-kepala`,
+          kind: `normal`,
+          tag: `Rukun Biasa`,
+          title: `Menyapu Sebahagian Kepala`,
+          desc: `Sapu air pada sebahagian kepala (kulit kepala atau rambut dalam had kepala) sekurang-kurangnya sekali.`
+        });
+      }
+
+      // Langkah 4: Kedua-dua Belah Kaki hingga ke Buku Lali
+      if (limb === `kaki-kanan` || limb === `kaki-kiri` || limb === `kedua-kaki`) {
+        const footText = limb === `kaki-kanan`
+          ? `kaki kanan`
+          : (limb === `kaki-kiri` ? `kaki kiri` : `kedua-dua belah kaki`);
+        const otherFootText = limb === `kaki-kanan`
+          ? `Basuh kaki kiri sepenuhnya hingga ke buku lali seperti biasa.`
+          : (limb === `kaki-kiri` ? `Basuh kaki kanan sepenuhnya hingga ke buku lali seperti biasa.` : ``);
+
+        if (!isWhole) {
+          steps.push({
+            id: `step-kaki`,
+            kind: `adapted`,
+            tag: `Anggota Terjejas`,
+            title: isBandaged ? `Basuh Bahagian Kaki Sihat & Sapu Atas Balutan` : `Basuh Bahagian Kaki yang Sihat Sahaja`,
+            desc: isBandaged
+              ? `Basuh bahagian ${footText} yang sihat hingga ke buku lali dan sapu air di atas pembalutnya. ${otherFootText}`.trim()
+              : `Basuh bahagian ${footText} yang sihat hingga ke buku lali dan elakkan kawasan luka daripada terkena air. ${otherFootText}`.trim()
+          });
+        } else {
+          steps.push({
+            id: `step-kaki`,
+            kind: `adapted`,
+            tag: `Anggota Terjejas`,
+            title: isBandaged ? `Sapu Air di Atas Seluruh Balutan ${footText.charAt(0).toUpperCase() + footText.slice(1)}` : `Elakkan Air pada ${footText.charAt(0).toUpperCase() + footText.slice(1)}`,
+            desc: isBandaged
+              ? `Sapu air (lalukan tangan yang basah) di atas keseluruhan pembalut ${footText} hingga ke buku lali. ${otherFootText}`.trim()
+              : `Jangan basuh atau sapu air pada ${footText}. ${otherFootText}`.trim()
+          });
+        }
+
+        if (tayamumRequired) {
+          steps.push({
+            id: `step-tayamum-kaki`,
+            kind: `tayamum`,
+            tag: `Tayamum Pengganti`,
+            title: `Bertayamum Menggantikan Bahagian ${footText.charAt(0).toUpperCase() + footText.slice(1)}`,
+            desc: `Sapu debu tanah yang suci ke muka dan kedua-dua belah tangan hingga ke siku sebagai ganti bahagian kaki yang tidak dapat dibasuh air.`
+          });
+        }
+      } else {
+        steps.push({
+          id: `step-kaki`,
+          kind: `normal`,
+          tag: `Rukun Biasa`,
+          title: `Membasuh Kedua-dua Belah Kaki Hingga ke Buku Lali`,
+          desc: `Basuh kaki kanan diikuti kaki kiri hingga melepasi buku lali serta celah-celah jari kaki.`
+        });
+      }
+
+      // Langkah Akhir: Tertib
+      steps.push({
+        id: `step-tertib`,
+        kind: `normal`,
+        tag: `Penyempurna`,
+        title: `Menjaga Tertib & Menunaikan Solat`,
+        desc: tayamumRequired
+          ? `Pastikan semua langkah wuduk dan tayamum dilakukan mengikut urutan tertib. Satu tayamum hanya sah untuk menunaikan satu solat fardu dan beberapa solat sunat.`
+          : `Pastikan semua rukun dilakukan mengikut tertib daripada muka hingga kaki. Wuduk ini sah untuk menunaikan solat seperti biasa.`
+      });
+
+      return steps;
+    }
+
+    function buildTayamumSteps(state) {
+      const { limb, bandageState, activePreset, subFocus } = state;
+      const isBandaged = bandageState === `berbalut`;
+
+      let faceNote = `Sapu debu tanah yang suci ke seluruh muka dengan sekali sapuan.`;
+      if (limb === `muka`) {
+        const area = (activePreset === `situasi-1` || subFocus === `dagu`) ? `dagu yang melecur` : `kawasan luka di muka`;
+        faceNote = isBandaged
+          ? `Sapu debu tanah ke bahagian muka yang sihat dan sapu lembut di atas balutan muka.`
+          : `Sapu debu tanah ke bahagian muka yang sihat dan elakkan ${area} jika boleh memudaratkan.`;
+      }
+
+      let handNote = `Sapu debu tanah ke tangan kanan hingga ke siku, diikuti tangan kiri hingga ke siku.`;
+      if (limb === `tangan-kanan` || limb === `tangan-kiri` || limb === `kedua-tangan`) {
+        const area = (activePreset === `situasi-3` || subFocus === `ibu-jari-kanan`) ? `ibu jari tangan kanan` : `bahagian tangan yang sakit`;
+        handNote = isBandaged
+          ? `Sapu debu tanah ke bahagian tangan yang sihat hingga siku dan sapu lembut di atas balutan.`
+          : `Sapu debu tanah ke bahagian tangan yang sihat hingga siku dan elakkan ${area} jika memudaratkan.`;
+      }
+
+      return [
+        {
+          step: `Langkah 1`,
+          title: `Berniat Bertayamum`,
+          body: `Niat ketika menyapu debu ke muka: "Sahaja aku bertayamum untuk mengharuskan solat fardu kerana Allah Taala."`
+        },
+        {
+          step: `Langkah 2`,
+          title: `Tekap Pertama & Nipiskan Debu`,
+          body: `Tepuk kedua-dua belah tapak tangan pada debu tanah yang suci, kemudian nipiskan dengan mengetuk atau meniup perlahan.`
+        },
+        {
+          step: `Langkah 3`,
+          title: `Menyapu Muka`,
+          body: faceNote
+        },
+        {
+          step: `Langkah 4`,
+          title: `Tekap Kedua & Nipiskan Debu`,
+          body: `Tepuk kedua-dua belah tapak tangan pada debu tanah yang suci buat kali kedua di tempat berlainan dan nipiskan debunya.`
+        },
+        {
+          step: `Langkah 5`,
+          title: `Menyapu Kedua-dua Tangan Hingga Siku`,
+          body: handNote
+        },
+        {
+          step: `Langkah 6`,
+          title: `Tertib & Sah Satu Solat Fardu`,
+          body: `Mendahulukan muka daripada kedua-dua belah tangan. Satu tayamum sah untuk satu solat fardu dan beberapa solat sunat.`
+        }
+      ];
+    }
+
+    function renderSvgOverlays(state) {
+      const container = document.getElementById(`svg-overlays`);
+      if (!container) return;
+
+      const allLimbIds = [`kepala`, `muka`, `tangan-kanan`, `ibu-jari-kanan`, `tangan-kiri`, `kaki-kanan`, `kaki-kiri`];
+      allLimbIds.forEach(function (id) {
+        const el = document.getElementById(`svg-${id}`);
+        if (el) el.classList.remove(`is-selected`);
+      });
+
+      const { limb, bandageState, severity, activePreset, subFocus } = state;
+      if (limb === `sihat`) {
+        container.innerHTML = ``;
+        return;
+      }
+
+      const markSelected = function (id) {
+        const el = document.getElementById(`svg-${id}`);
+        if (el) el.classList.add(`is-selected`);
+      };
+
+      if (limb === `kedua-tangan`) {
+        markSelected(`tangan-kanan`);
+        markSelected(`ibu-jari-kanan`);
+        markSelected(`tangan-kiri`);
+      } else if (limb === `kedua-kaki`) {
+        markSelected(`kaki-kanan`);
+        markSelected(`kaki-kiri`);
+      } else {
+        markSelected(limb);
+        if (limb === `tangan-kanan`) markSelected(`ibu-jari-kanan`);
+      }
+
+      const isBandaged = bandageState === `berbalut`;
+      let markup = ``;
+
+      function addMark(x, y, w, h, rx) {
+        if (isBandaged) {
+          markup += `<rect class="svg-bandage" x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" />`;
+          const midY = y + h / 2;
+          markup += `<line class="svg-bandage-stripe" x1="${x + 2}" y1="${midY}" x2="${x + w - 2}" y2="${midY}" />`;
+        } else {
+          markup += `<rect class="svg-wound" x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" />`;
+        }
+      }
+
+      if (limb === `muka`) {
+        if (severity === `sebahagian-kecil`) {
+          if (activePreset === `situasi-1` || subFocus === `dagu`) {
+            addMark(147, 98, 26, 14, 7);
+          } else {
+            addMark(136, 74, 18, 16, 6);
+          }
+        } else if (severity === `sebahagian-besar`) {
+          addMark(133, 66, 54, 40, 12);
+        } else {
+          addMark(129, 52, 62, 60, 18);
+        }
+      } else if (limb === `kepala`) {
+        if (severity === `sebahagian-kecil`) {
+          addMark(146, 30, 28, 16, 8);
+        } else if (severity === `sebahagian-besar`) {
+          addMark(132, 28, 52, 24, 10);
+        } else {
+          addMark(126, 26, 68, 28, 12);
+        }
+      } else if (limb === `tangan-kanan`) {
+        if (severity === `sebahagian-kecil`) {
+          if (activePreset === `situasi-3` || subFocus === `ibu-jari-kanan`) {
+            addMark(76, 222, 16, 18, 6);
+          } else {
+            addMark(62, 192, 22, 20, 5);
+          }
+        } else if (severity === `sebahagian-besar`) {
+          addMark(56, 178, 34, 64, 8);
+        } else {
+          addMark(54, 166, 38, 88, 10);
+        }
+      } else if (limb === `tangan-kiri`) {
+        if (severity === `sebahagian-kecil`) {
+          addMark(234, 192, 22, 20, 5);
+        } else if (severity === `sebahagian-besar`) {
+          addMark(230, 178, 34, 64, 8);
+        } else {
+          addMark(228, 166, 38, 88, 10);
+        }
+      } else if (limb === `kedua-tangan`) {
+        if (severity === `sebahagian-kecil`) {
+          addMark(62, 192, 22, 20, 5);
+          addMark(234, 192, 22, 20, 5);
+        } else if (severity === `sebahagian-besar`) {
+          addMark(56, 178, 34, 64, 8);
+          addMark(230, 178, 34, 64, 8);
+        } else {
+          addMark(54, 166, 38, 88, 10);
+          addMark(228, 166, 38, 88, 10);
+        }
+      } else if (limb === `kaki-kanan`) {
+        if (severity === `sebahagian-kecil`) {
+          addMark(106, 355, 22, 18, 6);
+        } else if (severity === `sebahagian-besar`) {
+          addMark(108, 340, 42, 34, 8);
+        } else {
+          addMark(104, 324, 48, 52, 10);
+        }
+      } else if (limb === `kaki-kiri`) {
+        if (severity === `sebahagian-kecil`) {
+          addMark(192, 355, 22, 18, 6);
+        } else if (severity === `sebahagian-besar`) {
+          addMark(170, 340, 42, 34, 8);
+        } else {
+          addMark(168, 324, 48, 52, 10);
+        }
+      } else if (limb === `kedua-kaki`) {
+        if (severity === `sebahagian-kecil`) {
+          addMark(106, 355, 22, 18, 6);
+          addMark(192, 355, 22, 18, 6);
+        } else if (severity === `sebahagian-besar`) {
+          addMark(108, 340, 42, 34, 8);
+          addMark(170, 340, 42, 34, 8);
+        } else {
+          addMark(104, 324, 48, 52, 10);
+          addMark(168, 324, 48, 52, 10);
+        }
+      }
+
+      container.innerHTML = markup;
+    }
+
+    function renderUI() {
+      const decision = computeDecision(appState);
+
+      // Update preset buttons
+      Object.keys(PRESETS).forEach(function (presetId) {
+        const btn = document.getElementById(`preset-${presetId}`);
+        if (btn) {
+          btn.classList.toggle(`is-active`, appState.activePreset === presetId);
+        }
+      });
+
+      // Update limb buttons
+      const limbBtns = document.querySelectorAll(`[data-limb-btn]`);
+      limbBtns.forEach(function (btn) {
+        btn.classList.toggle(`is-active`, btn.dataset.limbBtn === appState.limb);
+      });
+
+      // Update bandage state & severity buttons (disable if 'sihat')
+      const isSihat = appState.limb === `sihat`;
+      const stateBtns = [
+        { id: `btn-state-tidak-berbalut`, val: `tidak-berbalut` },
+        { id: `btn-state-berbalut`, val: `berbalut` }
+      ];
+      stateBtns.forEach(function (item) {
+        const btn = document.getElementById(item.id);
+        if (!btn) return;
+        btn.disabled = isSihat;
+        btn.classList.toggle(`is-active`, !isSihat && appState.bandageState === item.val);
+      });
+
+      const sevBtns = [
+        { id: `btn-sev-sebahagian-kecil`, val: `sebahagian-kecil` },
+        { id: `btn-sev-sebahagian-besar`, val: `sebahagian-besar` },
+        { id: `btn-sev-seluruh`, val: `seluruh` }
+      ];
+      sevBtns.forEach(function (item) {
+        const btn = document.getElementById(item.id);
+        if (!btn) return;
+        btn.disabled = isSihat;
+        btn.classList.toggle(`is-active`, !isSihat && appState.severity === item.val);
+      });
+
+      // Update SVG schematic
+      renderSvgOverlays(appState);
+
+      // Update Verdict Card
+      const verdictCard = document.getElementById(`verdict-card`);
+      const contextLabel = document.getElementById(`verdict-context-label`);
+      const verdictTitle = document.getElementById(`verdict-title`);
+      const tayamumChip = document.getElementById(`verdict-tayamum-chip`);
+      const verdictRationale = document.getElementById(`verdict-rationale`);
+
+      if (verdictCard) verdictCard.setAttribute(`data-status`, decision.status);
+      if (contextLabel) {
+        if (appState.activePreset && PRESETS[appState.activePreset]) {
+          contextLabel.textContent = `${PRESETS[appState.activePreset].title} · ${PRESETS[appState.activePreset].subLabel}`;
+        } else if (isSihat) {
+          contextLabel.textContent = `Keadaan Normal · Semua Anggota Sihat`;
+        } else {
+          const limbName = LIMB_META[appState.limb] ? LIMB_META[appState.limb].label : appState.limb;
+          const bLabel = appState.bandageState === `berbalut` ? `Berbalut` : `Tidak Berbalut`;
+          const sLabel = appState.severity === `sebahagian-kecil`
+            ? `Sebahagian Kecil`
+            : (appState.severity === `sebahagian-besar` ? `Sebahagian Besar` : `Seluruh Anggota`);
+          contextLabel.textContent = `Tetapan Tersuai · ${limbName} · ${bLabel} · ${sLabel}`;
+        }
+      }
+      if (verdictTitle) verdictTitle.textContent = decision.title;
+      if (tayamumChip) {
+        tayamumChip.textContent = decision.tayamumStatusLabel;
+        tayamumChip.setAttribute(`data-status`, decision.tayamumChipStatus);
+      }
+      if (verdictRationale) verdictRationale.textContent = decision.rationale;
+
+      // Update 3 Metrics
+      const setMetric = function (prefix, val, cap, status) {
+        const card = document.getElementById(`metric-${prefix}`);
+        const vEl = document.getElementById(`metric-${prefix}-val`);
+        const cEl = document.getElementById(`metric-${prefix}-cap`);
+        if (card) card.setAttribute(`data-status`, status);
+        if (vEl) vEl.textContent = val;
+        if (cEl) cEl.textContent = cap;
+      };
+      setMetric(`sihat`, decision.sihatVal, decision.sihatCap, isSihat ? `ok` : (appState.severity === `seluruh` ? `watch` : `ok`));
+      setMetric(`terjejas`, decision.terjejasVal, decision.terjejasCap, isSihat ? `ok` : (appState.bandageState === `berbalut` ? `info` : `alert`));
+      setMetric(`tayamum`, decision.tayamumVal, decision.tayamumCap, decision.tayamumRequired ? `alert` : `ok`);
+
+      // Special callout
+      const calloutEl = document.getElementById(`special-callout`);
+      const calloutTitle = document.getElementById(`special-callout-title`);
+      const calloutBody = document.getElementById(`special-callout-body`);
+      if (calloutEl && calloutTitle && calloutBody) {
+        if (decision.callout) {
+          calloutEl.hidden = false;
+          calloutEl.setAttribute(`data-status`, decision.callout.status);
+          calloutTitle.textContent = decision.callout.title;
+          calloutBody.textContent = decision.callout.body;
+        } else {
+          calloutEl.hidden = true;
+        }
+      }
+
+      // Render Wuduk Steps
+      const stepsList = document.getElementById(`wuduk-steps-list`);
+      const stepsProgress = document.getElementById(`steps-progress`);
+      if (stepsList) {
+        let doneCount = 0;
+        const html = decision.steps.map(function (st, idx) {
+          const checked = Boolean(appState.checkedSteps[st.id]);
+          if (checked) doneCount += 1;
+          const chipStatus = st.kind === `tayamum` ? `watch` : (st.kind === `adapted` ? `info` : `ok`);
+          return `
+            <li class="step-item ${checked ? `is-done` : ``}" data-kind="${st.kind}">
+              <span class="step-num">${idx + 1}</span>
+              <div>
+                <div class="step-title-row">
+                  <h3 class="step-title">${st.title}</h3>
+                  <span class="chip" data-status="${chipStatus}">${st.tag}</span>
+                </div>
+                <p class="step-desc">${st.desc}</p>
+              </div>
+              <button type="button" class="step-check-btn" aria-pressed="${checked ? `true` : `false`}" onclick="toggleStep('${st.id}')">
+                <i data-lucide="${checked ? `check` : `circle`}" aria-hidden="true"></i>
+                ${checked ? `Selesai` : `Semak`}
+              </button>
+            </li>
+          `;
+        }).join(``);
+        stepsList.innerHTML = html;
+        if (stepsProgress) {
+          stepsProgress.textContent = `${doneCount} / ${decision.steps.length} langkah disemak`;
+        }
+      }
+
+      // Render Tayamum Panel
+      const tayamumChipPanel = document.getElementById(`tayamum-panel-chip`);
+      const tayamumIntro = document.getElementById(`tayamum-panel-intro`);
+      const tayamumGrid = document.getElementById(`tayamum-steps-grid`);
+      if (tayamumChipPanel && tayamumIntro && tayamumGrid) {
+        if (decision.tayamumRequired) {
+          tayamumChipPanel.textContent = `Wajib bagi situasi ini`;
+          tayamumChipPanel.setAttribute(`data-status`, `alert`);
+          tayamumIntro.textContent = `Tayamum dilakukan pada giliran anggota yang tidak boleh terkena air mengikut susunan berikut:`;
+        } else {
+          tayamumChipPanel.textContent = `Rujukan Tambahan (Tidak Perlu Sekarang)`;
+          tayamumChipPanel.setAttribute(`data-status`, `ok`);
+          tayamumIntro.textContent = `Situasi ini tidak memerlukan tayamum. Namun, berikut ialah panduan lengkap 6 langkah tayamum mengikut buku teks sekiranya berlaku situasi yang mewajibkannya:`;
+        }
+        const tSteps = buildTayamumSteps(appState);
+        tayamumGrid.innerHTML = tSteps.map(function (ts) {
+          return `
+            <article class="tayamum-step-card">
+              <span class="tayamum-step-num">${ts.step}</span>
+              <h3 class="tayamum-step-title">${ts.title}</h3>
+              <p class="tayamum-step-body">${ts.body}</p>
+            </article>
+          `;
+        }).join(``);
+      }
+
+      renderQuiz();
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById(`quiz-container`);
+      const scoreLabel = document.getElementById(`quiz-score-label`);
+      if (!container) return;
+
+      let score = 0;
+      const html = QUIZ_QUESTIONS.map(function (q) {
+        const chosen = appState.quizAnswers[q.id];
+        const hasAnswered = typeof chosen === `number`;
+        const isCorrect = hasAnswered && chosen === q.correct;
+        if (isCorrect) score += 1;
+
+        const resultAttr = hasAnswered ? (isCorrect ? `correct` : `wrong`) : `pending`;
+        const optsHtml = q.options.map(function (opt, idx) {
+          let cls = `quiz-opt-btn`;
+          if (hasAnswered) {
+            if (idx === q.correct) cls += ` is-correct`;
+            else if (idx === chosen) cls += ` is-wrong`;
+          }
+          return `<button type="button" class="${cls}" onclick="answerQuiz('${q.id}', ${idx})">${opt}</button>`;
+        }).join(``);
+
+        return `
+          <article class="quiz-card" data-result="${resultAttr}">
+            <p style="margin: 0; font-weight: 700; color: var(--on-surface);">${q.prompt}</p>
+            <div class="quiz-options">${optsHtml}</div>
+            ${hasAnswered ? `<p class="quiz-feedback" style="margin: 0;"><strong>${isCorrect ? `Tepat:` : `Semak semula:`}</strong> ${q.explanation}</p>` : ``}
+          </article>
+        `;
+      }).join(``);
+
+      container.innerHTML = html;
+      if (scoreLabel) {
+        scoreLabel.textContent = `Skor: ${score} / ${QUIZ_QUESTIONS.length}`;
+      }
+    }
+
+    function applyPreset(presetId) {
+      const preset = PRESETS[presetId];
+      if (!preset) return;
+      appState.limb = preset.limb;
+      appState.bandageState = preset.bandageState;
+      appState.severity = preset.severity;
+      appState.activePreset = preset.id;
+      appState.subFocus = preset.subFocus;
+      appState.checkedSteps = {};
+      renderUI();
+      persistState(`Situasi buku teks dimuatkan.`);
+    }
+
+    function testCustom(limb, bandageState, severity) {
+      appState.limb = limb;
+      appState.bandageState = bandageState;
+      appState.severity = severity;
+      appState.activePreset = null;
+      appState.subFocus = null;
+      appState.checkedSteps = {};
+      renderUI();
+      persistState(`Simulasi dikemas kini.`);
+    }
+
+    function selectLimb(limb) {
+      appState.limb = limb;
+      appState.activePreset = null;
+      appState.subFocus = null;
+      appState.checkedSteps = {};
+      renderUI();
+      persistState(`Anggota wuduk dikemas kini.`);
+    }
+
+    function selectBandageState(stateVal) {
+      if (appState.limb === `sihat`) return;
+      appState.bandageState = stateVal;
+      appState.activePreset = null;
+      appState.subFocus = null;
+      appState.checkedSteps = {};
+      renderUI();
+      persistState(`Keadaan balutan dikemas kini.`);
+    }
+
+    function selectSeverity(sevVal) {
+      if (appState.limb === `sihat`) return;
+      appState.severity = sevVal;
+      appState.activePreset = null;
+      appState.subFocus = null;
+      appState.checkedSteps = {};
+      renderUI();
+      persistState(`Tahap kawasan dikemas kini.`);
+    }
+
+    function toggleStep(stepId) {
+      appState.checkedSteps[stepId] = !appState.checkedSteps[stepId];
+      renderUI();
+      persistState(`Senarai semak langkah disimpan.`);
+    }
+
+    function answerQuiz(qId, optionIndex) {
+      appState.quizAnswers[qId] = optionIndex;
+      renderQuiz();
+      persistState(`Jawapan pengukuhan direkodkan.`);
+    }
+
+    function handleResetAll(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Klik sekali lagi untuk tetap semula`;
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true"></i> Tetap Semula`;
+            if (window.lucide && typeof window.lucide.createIcons === `function`) {
+              window.lucide.createIcons();
+            }
+          }
+        }, 3500);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true"></i> Tetap Semula`;
+      }
+      appState = {
+        limb: `muka`,
+        bandageState: `tidak-berbalut`,
+        severity: `sebahagian-kecil`,
+        activePreset: `situasi-1`,
+        subFocus: `dagu`,
+        checkedSteps: {},
+        quizAnswers: {}
+      };
+      renderUI();
+      persistState(`Simulator ditetapkan semula ke Situasi 1.`);
+    }
+
+    async function persistState(messageText) {
+      const msgEl = document.getElementById(`save-status-msg`);
+      if (msgEl && messageText) {
+        msgEl.textContent = messageText;
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          if (msgEl) msgEl.textContent = `Tidak dapat menyimpan sesi.`;
+        }
+      }
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = {
+              limb: saved.limb || `muka`,
+              bandageState: saved.bandageState || `tidak-berbalut`,
+              severity: saved.severity || `sebahagian-kecil`,
+              activePreset: typeof saved.activePreset === `string` ? saved.activePreset : null,
+              subFocus: typeof saved.subFocus === `string` ? saved.subFocus : null,
+              checkedSteps: saved.checkedSteps && typeof saved.checkedSteps === `object` ? saved.checkedSteps : {},
+              quizAnswers: saved.quizAnswers && typeof saved.quizAnswers === `object` ? saved.quizAnswers : {}
+            };
+          }
+        } catch (err) {
+          // Gunakan tetapan lalai sekiranya gagal memuatkan keadaan tersimpan
+        }
+      }
+
+      // Sokongan papan kekunci untuk elemen SVG interaktif
+      const svgGroups = document.querySelectorAll(`#svg-group-kepala, #svg-group-muka, #svg-group-tangan-kanan, #svg-group-tangan-kiri, #svg-group-kaki-kanan, #svg-group-kaki-kiri`);
+      svgGroups.forEach(function (g) {
+        g.addEventListener(`keydown`, function (e) {
+          if (e.key === `Enter` || e.key === ` `) {
+            e.preventDefault();
+            const limbId = g.id.replace(`svg-group-`, ``);
+            selectLimb(limbId);
+          }
+        });
+      });
+
+      renderUI();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
